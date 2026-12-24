@@ -1,18 +1,31 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import {
+    AnimatePresence,
+    animate,
+    motion,
+    useMotionValue,
+    useTransform,
+} from "framer-motion";
 import { siteConfig } from "@/data/site";
 import { easeQuartInOut } from "@/lib/animations";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useLoader } from "@/context/LoaderContext";
 
 const GREETINGS = ["Hello", "السلام علیکم", "Bonjour", "こんにちは", "Hola", "你好", "Welcome"];
+const GREETING_DURATIONS = [680, 360, 360, 360, 360, 360, 900] as const;
+const LOADER_DURATION =
+    GREETING_DURATIONS.reduce((total, duration) => total + duration, 0) + 200;
 
 export function Loader() {
     const [visible, setVisible] = useState(true);
-    const [progress, setProgress] = useState(0);
     const [greetingIndex, setGreetingIndex] = useState(0);
+    const progressValue = useMotionValue(0);
+    const progressLabel = useTransform(
+        progressValue,
+        (value) => `${Math.round(value)}%`
+    );
     const prefersReducedMotion = useReducedMotion();
     const { done } = useLoader();
 
@@ -26,41 +39,33 @@ export function Loader() {
             return;
         }
 
-        const greetingTimer = setInterval(() => {
-            setGreetingIndex((prev) => {
-                const next = (prev + 1) % GREETINGS.length;
-                if (next === GREETINGS.length - 1) clearInterval(greetingTimer);
-                return next;
-            });
-        }, 300);
-
-        const startTime = performance.now();
-        const DURATION = 1750;
-        const easeInOutQuad = (t: number) =>
-            t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
-
-        let rafId: number;
-        const tick = (now: number) => {
-            const t = Math.min(1, (now - startTime) / DURATION);
-            const pct = Math.round(easeInOutQuad(t) * 100);
-            setProgress(pct);
-
-            if (pct < 100) {
-                rafId = requestAnimationFrame(tick);
-            } else {
-                sessionStorage.setItem("mmb_intro_seen", "true");
-                setTimeout(() => setVisible(false), 720);
-            }
+        let currentGreeting = 0;
+        let greetingTimer: number;
+        const showNextGreeting = () => {
+            if (currentGreeting >= GREETINGS.length - 1) return;
+            greetingTimer = window.setTimeout(() => {
+                currentGreeting += 1;
+                setGreetingIndex(currentGreeting);
+                showNextGreeting();
+            }, GREETING_DURATIONS[currentGreeting]);
         };
 
-        rafId = requestAnimationFrame(tick);
+        showNextGreeting();
+        const progressAnimation = animate(progressValue, 100, {
+            duration: LOADER_DURATION / 1000,
+            ease: "easeInOut",
+        });
+        const hideTimer = window.setTimeout(() => {
+            sessionStorage.setItem("mmb_intro_seen", "true");
+            setVisible(false);
+        }, LOADER_DURATION);
 
         return () => {
-            clearInterval(greetingTimer);
-            cancelAnimationFrame(rafId);
+            window.clearTimeout(greetingTimer);
+            window.clearTimeout(hideTimer);
+            progressAnimation.stop();
         };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [done, prefersReducedMotion, progressValue]);
 
     return (
         <AnimatePresence mode="wait" onExitComplete={done}>
@@ -79,15 +84,19 @@ export function Loader() {
                         <span>©2026</span>
                     </div>
 
-                    <div className="my-auto flex flex-col items-center justify-center">
+                    <div className="my-auto flex min-h-32 w-full flex-col items-center justify-center">
                         <AnimatePresence mode="wait">
                             <motion.p
                                 key={greetingIndex}
-                                initial={{ opacity: 0, y: 10 }}
+                                initial={{ opacity: 0, y: 8 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -10 }}
-                                transition={{ duration: 0.18 }}
-                                className="flex items-center gap-3 font-display text-3xl sm:text-5xl font-medium tracking-tight text-fg"
+                                exit={{
+                                    opacity: 0,
+                                    y: -8,
+                                    transition: { duration: 0.12, ease: "easeIn" },
+                                }}
+                                transition={{ duration: 0.14, ease: "easeOut" }}
+                                className="flex min-h-[1.4em] items-center gap-3 font-display text-3xl sm:text-5xl font-medium tracking-tight text-fg will-change-transform"
                             >
                                 <span className="h-2.5 w-2.5 rounded-full bg-accent" />
                                 {GREETINGS[greetingIndex]}
@@ -99,9 +108,9 @@ export function Loader() {
                         <span className="font-mono text-xs uppercase tracking-widest text-fg-muted">
                             Loading
                         </span>
-                        <span className="font-display text-4xl sm:text-6xl font-bold tracking-tighter text-fg">
-                            {progress}%
-                        </span>
+                        <motion.span className="font-display text-4xl sm:text-6xl font-bold tracking-tighter text-fg">
+                            {progressLabel}
+                        </motion.span>
                     </div>
                 </motion.div>
             )}
