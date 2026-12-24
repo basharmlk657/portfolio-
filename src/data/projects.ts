@@ -48,27 +48,27 @@ export const projects: Project[] = [
         repoUrl: "",
         coverGradient: "from-[#2a1512] via-[#171214] to-[#2e1a14]",
         cardImage: "/images/Wildfire watch/firelogo.webp",
-        detailImage: "/images/Wildfire Watch/wf1.png",
+        detailImage: "/images/Wildfire watch/wf1.png",
         gallery: [
             {
                 caption: "Wildfire Watch interactive Leaflet map displaying live NASA FIRMS detections, environmental layers, and prediction overlays.",
                 aspect: "16/9",
                 gradient: "from-[#281512] via-[#151214] to-[#301B14]",
-                image: "/images/Wildfire Watch/wf2.png",
+                image: "/images/Wildfire watch/wf2.png",
             },
             {
                 caption: "224x224 satellite image classification with Grad-CAM-style visualization stored via AWS S3.",
                 aspect: "4/3",
                 gradient: "from-[#241914] via-[#141416] to-[#2E1F17]",
-                image: "/images/Wildfire Watch/wf3.png",
+                image: "/images/Wildfire watch/wf3.png",
             },
             {
                 caption: "Wildfire analytics dashboard with prediction totals, average fire risk and temperature, active alerts, risk trends, and comparative metrics.",
                 aspect: "4/3",
                 gradient: "from-[#1C1E26] via-[#131418] to-[#2A1C19]",
                 images: [
-                    "/images/Wildfire Watch/wf4.png",
-                    "/images/Wildfire Watch/wf5.png",
+                    "/images/Wildfire watch/wf4.png",
+                    "/images/Wildfire watch/wf5.png",
                 ],
             },
         ],
@@ -102,7 +102,7 @@ export const projects: Project[] = [
         repoUrl: "",
         coverGradient: "from-[#182825] via-[#121817] to-[#243B35]",
         cardImage: "/images/BatchLine/bakelogo.webp",
-        detailImage: "/images/Batchline/b1.webp",
+        detailImage: "/images/BatchLine/b1.webp",
         gallery: [
             {
                 caption: "Inventory overview dashboard highlighting ingredient stock levels, low-stock alerts, and upcoming expirations.",
