@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --bg-primary:  20 21 22;
+    --bg-elevated: 28 29 32;
+    --bg-surface:  35 37 41;
+    --fg-primary:  244 244 246;
+    --fg-muted:    156 163 175;
+    --fg-subtle:   107 114 128;
+    --accent:      255 77 41;
+    --accent-fg:   255 255 255;
+    --border-color: rgba(255, 255, 255, 0.09);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: rgb(var(--bg-primary));
+    color: rgb(var(--fg-primary));
+    scroll-behavior: auto;
+}
+
+body {
+    background-color: rgb(var(--bg-primary));
+    color: rgb(var(--fg-primary));
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes hero-location-typing {
+    0% {
+        width: 0;
+        animation-timing-function: steps(19, end);
+    }
+
+    30.77% {
+        width: calc(19ch + 1.9em + 2px);
+        animation-timing-function: step-end;
+    }
+
+    69.23% {
+        width: calc(19ch + 1.9em + 2px);
+        animation-timing-function: steps(19, end);
+    }
+
+    100% {
+        width: 0;
+    }
+}
+
+@keyframes hero-location-caret {
+    50% {
+        border-color: transparent;
+    }
+}
+
+.hero-location-typewriter {
+    display: inline-block;
+    width: 0;
+    overflow: hidden;
+    border-right: 2px solid rgb(var(--accent));
+    white-space: nowrap;
+    animation:
+        hero-location-typing 5.2s infinite,
+        hero-location-caret 0.8s step-end infinite;
+}
+
+@keyframes project-image-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.project-image-float {
+    animation: project-image-float 6s ease-in-out infinite;
+}
+
+.project-card:nth-child(2) .project-image-float {
+    animation-delay: -2s;
+}
+
+.project-card:nth-child(3) .project-image-float {
+    animation-delay: -4s;
+}
+
+.project-card {
+    position: relative;
+}
+
+.project-card:not(:first-child)::before {
+    position: absolute;
+    top: -1.75rem;
+    right: 10%;
+    left: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+    content: "";
+    pointer-events: none;
+}
+
+@media (min-width: 768px) {
+    .project-card:nth-child(even)::before {
+        top: 10%;
+        right: auto;
+        bottom: 10%;
+        left: -1rem;
+        width: 1px;
+        height: auto;
+        background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+    }
+
+    .project-card:nth-child(odd):not(:first-child)::before {
+        top: -1.75rem;
+        right: 10%;
+        bottom: auto;
+        left: 10%;
+        width: auto;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+    }
+}
+
+@media (min-width: 1024px) {
+    .project-card:nth-child(3n + 2)::before,
+    .project-card:nth-child(3n):not(:first-child)::before {
+        top: 10%;
+        right: auto;
+        bottom: 10%;
+        left: -1.5rem;
+        width: 1px;
+        height: auto;
+        background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+    }
+}
+
+::selection {
+    background-color: rgb(var(--accent));
+    color: rgb(var(--accent-fg));
+}
+
+.film-grain {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .hero-location-typewriter {
+        width: auto;
+        border-right: 0;
+        animation: none !important;
+    }
+}
