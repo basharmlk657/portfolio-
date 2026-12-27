@@ -8,9 +8,9 @@ import { ProjectBody } from "@/components/project/ProjectBody";
 import { NextProject } from "@/components/project/NextProject";
 
 interface ProjectPageProps {
-    params: {
+    params: Promise<{
         slug: string;
-    };
+    }>;
 }
 
 export function generateStaticParams() {
@@ -19,8 +19,9 @@ export function generateStaticParams() {
     }));
 }
 
-export function generateMetadata({ params }: ProjectPageProps): Metadata {
-    const project = projects.find((p) => p.slug === params.slug);
+export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+    const { slug } = await params;
+    const project = projects.find((p) => p.slug === slug);
     if (!project) {
         return { title: `Project Not Found — ${siteConfig.name}` };
     }
@@ -59,8 +60,9 @@ export function generateMetadata({ params }: ProjectPageProps): Metadata {
     };
 }
 
-export default function ProjectDetailPage({ params }: ProjectPageProps) {
-    const currentIndex = projects.findIndex((p) => p.slug === params.slug);
+export default async function ProjectDetailPage({ params }: ProjectPageProps) {
+    const { slug } = await params;
+    const currentIndex = projects.findIndex((p) => p.slug === slug);
     if (currentIndex === -1) {
         notFound();
     }
