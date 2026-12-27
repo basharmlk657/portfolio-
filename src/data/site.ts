@@ -6,7 +6,7 @@ export const siteConfig: SiteConfig = {
     lastName: "Muhammad Bashar",
     role: "Creative Full-Stack Engineer & Interactive Developer",
     email: "basharmalik657@gmail.com",
-    url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+    url: process.env.NEXT_PUBLIC_SITE_URL || "https://malikmuhammadbashar.vercel.app",
     resumePath: "/resume.pdf",
     logoImage: "",
     aboutPhoto: "/images/About%20portriat.jpeg",
