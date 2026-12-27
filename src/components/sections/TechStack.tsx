@@ -54,9 +54,9 @@ export function TechStack() {
                 {skillCategories.map((group) => (
                     <div
                         key={group.category}
-                        className="rounded-2xl border border-border/80 bg-bg-elevated/40 p-6"
+                        className="rounded-2xl border border-accent/35 bg-red-950/50 p-6"
                     >
-                        <h4 className="mb-5 font-mono text-xs uppercase tracking-widest text-fg-subtle">
+                        <h4 className="mb-5 font-mono text-xs uppercase tracking-widest text-white">
                             {group.category}
                         </h4>
                         <div className="flex flex-wrap gap-2.5">
